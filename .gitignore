@@ -11,3 +11,7 @@ dailylog
 
 #config
 config.json
+
+# Local daily state (row number/current date)
+date.txt
+src/date.txt

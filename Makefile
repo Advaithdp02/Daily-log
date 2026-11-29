@@ -7,7 +7,7 @@ CFLAGS = -Wall -Wextra -Iinclude -Isrc
 CJSON_LIBS := $(shell pkg-config --libs libcjson 2>/dev/null || echo -lcjson)
 LIBS = -lcurl -lcrypto $(CJSON_LIBS)
 
-SRC = src/main.c src/auth.c src/config.c
+SRC = src/main.c src/auth.c src/config.c src/sheets.c
 
 TARGET = dailylog
 
@@ -15,7 +15,7 @@ TARGET = dailylog
 
 all: $(TARGET)
 
-$(TARGET): $(SRC) include/auth.h include/config.h
+$(TARGET): $(SRC) include/auth.h include/config.h include/sheets.h
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(LIBS)
 
 auth: $(TARGET)
