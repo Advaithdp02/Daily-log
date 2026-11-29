@@ -4,6 +4,19 @@ Small C CLI that stores a daily log in Google Sheets.
 
 ## Requirements
 
+macOS:
+
+```sh
+xcode-select --install
+brew install pkg-config curl openssl@3 cjson
+```
+
+If `make` cannot find a header, point pkg-config at Homebrew:
+
+```sh
+export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig:$(brew --prefix cjson)/lib/pkgconfig:$PKG_CONFIG_PATH"
+```
+
 Ubuntu/Debian:
 
 ```sh

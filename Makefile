@@ -1,11 +1,14 @@
 CC = gcc
 
-CFLAGS = -Wall -Wextra -Iinclude -Isrc
-
-# libcjson installs its header under <cjson/cJSON.h>; use pkg-config when
-# available and fall back to the usual -lcjson link flag otherwise.
+CURL_CFLAGS := $(shell pkg-config --cflags libcurl 2>/dev/null)
+CURL_LIBS := $(shell pkg-config --libs libcurl 2>/dev/null || echo -lcurl)
+SSL_CFLAGS := $(shell pkg-config --cflags openssl 2>/dev/null)
+SSL_LIBS := $(shell pkg-config --libs openssl 2>/dev/null || echo -lcrypto)
+CJSON_CFLAGS := $(shell pkg-config --cflags libcjson 2>/dev/null)
 CJSON_LIBS := $(shell pkg-config --libs libcjson 2>/dev/null || echo -lcjson)
-LIBS = -lcurl -lcrypto $(CJSON_LIBS)
+
+CFLAGS = -Wall -Wextra -Iinclude -Isrc $(CURL_CFLAGS) $(SSL_CFLAGS) $(CJSON_CFLAGS)
+LIBS = $(CURL_LIBS) $(SSL_LIBS) $(CJSON_LIBS)
 
 SRC = src/main.c src/auth.c src/config.c src/sheets.c
 
