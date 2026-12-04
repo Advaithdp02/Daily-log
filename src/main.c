@@ -92,7 +92,7 @@ int main(int argc, char *argv[]) {
     fclose(file);
     char row[20];
     char date[20];
-    snprintf(row, sizeof(row), "A%d", number);
+    snprintf(row, sizeof(row), "A%d", number+1);
     strftime(date, sizeof(date), "%d-%m-%Y", today);
     result = sheets_update_cell(row, date);
   }
